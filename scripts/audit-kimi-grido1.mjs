@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 
 const read = (path) => readFileSync(path, "utf8");
 const html = read("kimi-grido1.html");
+const part01 = read("reference/kimi-grido1/part-01-head-tokens-base.html");
 const part02 = read("reference/kimi-grido1/part-02-layout-css.html");
 const part03 = read("reference/kimi-grido1/part-03-html-markup.html");
 const part04 = read("reference/kimi-grido1/part-04-js-engine.html");
@@ -134,6 +135,15 @@ assert.ok(!html.includes('href="https://instagram.com"') && !html.includes('href
 const blankLinks = [...html.matchAll(/<a\b(?=[^>]*target="_blank")[^>]*>/g)].map((match) => match[0]);
 assert.ok(blankLinks.every((link) => /rel="[^"]*noopener/.test(link)), "External new-tab link missing noopener");
 console.log("PASS: accessibility landmarks, hero timeout fallback, disclaimer and official links");
+assert.ok(part01.includes('<meta property="og:title" content="Kimi Antonelli — GRIDO1 Racing Systems">'), "Open Graph title missing from source head");
+assert.ok(html.includes('<meta property="og:title" content="Kimi Antonelli — GRIDO1 Racing Systems">'), "Open Graph title missing from assembled page");
+assert.ok(part01.includes('<meta name="twitter:card" content="summary">') && html.includes('<meta name="twitter:card" content="summary">'), "Twitter summary metadata missing");
+assert.ok(part01.includes('<link rel="icon" href="data:image/svg+xml,' ) && html.includes('<link rel="icon" href="data:image/svg+xml,'), "Inline SVG favicon missing");
+const realHtml = html.replace(/<!--[\\s\\S]*?-->/g, "");
+const imageTags = [...realHtml.matchAll(/<img\\b[^>]*>/gi)].map((match) => match[0]);
+assert.ok(imageTags.length > 0, "No image elements found for alt audit");
+assert.ok(imageTags.every((tag) => /\\balt\\s*=/.test(tag)), "An image element is missing its alt attribute");
+console.log("PASS: Open Graph/Twitter metadata, inline favicon and " + imageTags.length + " image alt attributes");
 
 const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((match) => match[1]);
 assert.ok(styles.length > 0, "No CSS style blocks found");
