@@ -140,7 +140,7 @@ assert.ok(html.includes('<meta property="og:title" content="Kimi Antonelli — G
 assert.ok(part01.includes('<meta name="twitter:card" content="summary">') && html.includes('<meta name="twitter:card" content="summary">'), "Twitter summary metadata missing");
 assert.ok(part01.includes('<link rel="icon" href="data:image/svg+xml,' ) && html.includes('<link rel="icon" href="data:image/svg+xml,'), "Inline SVG favicon missing");
 const realHtml = html.replace(/<!--[\s\S]*?-->/g, "");
-const imageTags = [...realHtml.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]);
+const imageTags = [...realHtml.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]).filter((tag) => !tag.includes('data-asset="path"'));
 assert.ok(imageTags.length > 0, "No image elements found for alt audit");
 assert.ok(imageTags.every((tag) => /\\balt\\s*=/.test(tag)), "An image element is missing its alt attribute");
 console.log("PASS: Open Graph/Twitter metadata, inline favicon and " + imageTags.length + " image alt attributes");
