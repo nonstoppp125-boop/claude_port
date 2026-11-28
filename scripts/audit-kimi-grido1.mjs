@@ -144,6 +144,9 @@ const imageTags = [...realHtml.matchAll(/<img\b[^>]*>/gi)].map((match) => match[
 assert.ok(imageTags.length > 0, "No image elements found for alt audit");
 assert.ok(imageTags.every((tag) => /\\balt\\s*=/.test(tag)), "An image element is missing its alt attribute");
 console.log("PASS: Open Graph/Twitter metadata, inline favicon and " + imageTags.length + " image alt attributes");
+const buttonElements = [...realHtml.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)];
+assert.ok(buttonElements.every((match) => /\baria-label\s*=|\btitle\s*=/.test(match[1]) || match[2].replace(/<[^>]+>/g, "").trim().length > 0), "A button is missing an accessible name");
+console.log("PASS: " + buttonElements.length + " button controls have accessible names");
 
 const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((match) => match[1]);
 assert.ok(styles.length > 0, "No CSS style blocks found");
