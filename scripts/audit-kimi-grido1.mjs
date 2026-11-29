@@ -103,6 +103,11 @@ assert.ok(part07.includes("if (this.disposed)") && part07.includes("...headMaps,
 assert.ok(html.includes("Promise.allSettled(["), "Assembled page must include settled hero asset loading");
 console.log("PASS: hero asset failure and late-resolution cleanup guards");
 
+assert.ok(part07.includes("if (this.disposed) return;") && part07.includes("collectTexture(this.scene.environment);"), "Hero disposal must be idempotent and release the PMREM environment texture");
+assert.ok(part07.includes("this.revealUniforms") && part07.includes("material.uniforms"), "Hero disposal must collect textures held by shader uniforms");
+console.log("PASS: idempotent hero disposal includes scene and shader textures");
+
+
 
 assert.ok(part03.includes("<!-- SCRIPTS: Part 4 onward go here -->"), "Part 03 script marker must be closed");
 assert.ok(html.includes("<!-- SCRIPTS: Part 4 onward go here -->"), "assembled script marker must be closed");
