@@ -12,6 +12,7 @@ const part03 = read("reference/kimi-grido1/part-03-html-markup.html");
 const part04 = read("reference/kimi-grido1/part-04-js-engine.html");
 const part05 = read("reference/kimi-grido1/part-05-hero-ui.html");
 const part08d = read("reference/kimi-grido1/part-08d-season-map-lap-halftone-dissolve.html");
+const part08a = read("reference/kimi-grido1/part-08a-season-css-map-vectors.html");
 const part10 = read("reference/kimi-grido1/part-10-hero-wrapper-boot.html");
 const part08b = read("reference/kimi-grido1/part-08b-season-circuit-path.ts");
 const part08c = read("reference/kimi-grido1/part-08c-season-map-dots.ts");
@@ -157,6 +158,10 @@ console.log("PASS: mobile menu dialog semantics, keyboard handling and focus res
 assert.ok(part08d.includes("if (w >= 1024)") && part08d.includes("s = w / TRACK_BOX.width"), "Season stage must retain desktop cover-fit and narrow-screen track-fit paths");
 assert.ok(part08d.includes("new ResizeObserver(fitStage).observe(frame)"), "Season stage must refit when its frame resizes");
 console.log("PASS: responsive season stage fit paths and resize observer");
+assert.ok(part08a.includes("@media (max-width: 1023px)") && part08a.includes("@media (max-width: 639px)"), "Season responsive CSS breakpoints missing");
+assert.ok(part02.includes("@media (prefers-reduced-motion: reduce)") && part04.includes('const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;'), "Reduced-motion preference handling missing");
+assert.ok(part04.includes("if (!REDUCED)") && part04.includes("if (REDUCED)"), "Reduced-motion animation bypass missing");
+console.log("PASS: mobile CSS breakpoints and reduced-motion behavior");
 
 const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((match) => match[1]);
 assert.ok(styles.length > 0, "No CSS style blocks found");
