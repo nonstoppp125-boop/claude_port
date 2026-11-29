@@ -150,9 +150,9 @@ console.log("PASS: Open Graph/Twitter metadata, inline favicon and " + imageTags
 const buttonElements = [...realHtml.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)];
 assert.ok(buttonElements.every((match) => /\baria-label\s*=|\btitle\s*=/.test(match[1]) || match[2].replace(/<[^>]+>/g, "").trim().length > 0), "A button is missing an accessible name");
 console.log("PASS: " + buttonElements.length + " button controls have accessible names");
-const anchorElements = [...realHtml.matchAll(/<a\\b([^>]*)>([\\s\\S]*?)<\\/a>/gi)];
-assert.ok(anchorElements.every((match) => /\\baria-label\\s*=/.test(match[1]) || match[2].replace(/<[^>]+>/g, "").trim().length > 0 || /<img\\b[^>]*\\balt=["'][^"']+["']/i.test(match[2])), "A link is missing an accessible name");
-assert.equal([...realHtml.matchAll(/<main\\b/gi)].length, 1, "The page must contain exactly one main landmark");
+const anchorElements = [...realHtml.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
+assert.ok(anchorElements.every((match) => /\baria-label\s*=/.test(match[1]) || match[2].replace(/<[^>]+>/g, "").trim().length > 0 || /<img\b[^>]*\balt=["'][^"']+["']/i.test(match[2])), "A link is missing an accessible name");
+assert.equal([...realHtml.matchAll(/<main\b/gi)].length, 1, "The page must contain exactly one main landmark");
 console.log("PASS: " + anchorElements.length + " links have accessible names and one main landmark");
 assert.ok(part05.includes('el.setAttribute("role", "dialog")') && part05.includes('el.setAttribute("aria-modal", "true")'), "Mobile menu dialog semantics missing");
 assert.ok(part05.includes('closeBtn.setAttribute("aria-label", "Close menu")'), "Mobile menu close button accessible name missing");
