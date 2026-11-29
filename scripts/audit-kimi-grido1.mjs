@@ -154,7 +154,7 @@ const anchorElements = [...realHtml.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
 assert.ok(anchorElements.every((match) => /\baria-label\s*=/.test(match[1]) || match[2].replace(/<[^>]+>/g, "").trim().length > 0 || /<img\b[^>]*\balt=["'][^"']+["']/i.test(match[2])), "A link is missing an accessible name");
 assert.equal([...realHtml.matchAll(/<main\b/gi)].length, 1, "The page must contain exactly one main landmark");
 console.log("PASS: " + anchorElements.length + " links have accessible names and one main landmark");
-const svgElements = [...realHtml.matchAll(/<svg\\b([^>]*)>/gi)];
+const svgElements = [...realHtml.matchAll(/<svg\b([^>]*)>/gi)];
 assert.ok(svgElements.every((match) => /aria-hidden="true"|role="img"|aria-label=|aria-labelledby=/.test(match[1])), "An SVG is missing an accessible name or decorative hidden state");
 assert.ok(part03.includes('<canvas id="hero-canvas" aria-hidden="true">') && part03.includes('class="season__frame" id="season-frame" aria-hidden="true"'), "Decorative canvas content must be hidden from assistive technology");
 console.log("PASS: " + svgElements.length + " SVGs and decorative canvas accessibility");
