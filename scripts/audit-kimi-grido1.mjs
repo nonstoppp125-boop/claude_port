@@ -11,7 +11,6 @@ const part02 = read("reference/kimi-grido1/part-02-layout-css.html");
 const part03 = read("reference/kimi-grido1/part-03-html-markup.html");
 const part04 = read("reference/kimi-grido1/part-04-js-engine.html");
 const part05 = read("reference/kimi-grido1/part-05-hero-ui.html");
-const part08d = read("reference/kimi-grido1/part-08d-season-map-lap-halftone-dissolve.html");
 const part10 = read("reference/kimi-grido1/part-10-hero-wrapper-boot.html");
 const part08b = read("reference/kimi-grido1/part-08b-season-circuit-path.ts");
 const part08c = read("reference/kimi-grido1/part-08c-season-map-dots.ts");
@@ -154,8 +153,8 @@ assert.ok(part05.includes('closeBtn.setAttribute("aria-label", "Close menu")'), 
 assert.ok(part05.includes('if (e.key === "Escape")') && part05.includes('if (e.key === "Tab" && sheet)'), "Mobile menu Escape and Tab keyboard handling missing");
 assert.ok(part05.includes("sheet.closeBtn.focus()") && part05.includes('burger.focus({ preventScroll: true })'), "Mobile menu focus entry/return missing");
 console.log("PASS: mobile menu dialog semantics, keyboard handling and focus restoration");
-assert.ok(part08d.includes("if (w >= 1024)") && part08d.includes("s = w / TRACK_BOX.width"), "Season stage must retain desktop cover-fit and narrow-screen track-fit paths");
-assert.ok(part08d.includes("new ResizeObserver(fitStage).observe(frame)"), "Season stage must refit when its frame resizes");
+assert.ok(part04.includes("if (w >= 1024)") && part04.includes("s = w / TRACK_BOX.width"), "Season stage must retain desktop cover-fit and narrow-screen track-fit paths");
+assert.ok(part04.includes("new ResizeObserver(fitStage).observe(frame)"), "Season stage must refit when its frame resizes");
 console.log("PASS: responsive season stage fit paths and resize observer");
 
 const styles = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((match) => match[1]);
