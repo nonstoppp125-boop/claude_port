@@ -366,18 +366,34 @@ class HeroScene {
   }
 
   dispose() {
+    if (this.disposed) return;
     this.disposed = true;
+    const textures = new Set(this.helmetTextures);
+    const collectTexture = (value) => {
+      if (value && value.isTexture) textures.add(value);
+    };
+    collectTexture(this.scene.environment);
+    collectTexture(this.scene.background);
+    if (this.revealUniforms) {
+      for (const uniform of Object.values(this.revealUniforms)) collectTexture(uniform && uniform.value);
+    }
+    const geometries = new Set();
+    const materialsSeen = new Set();
     this.scene.traverse((object) => {
-      if (object.geometry) object.geometry.dispose();
+      if (object.geometry) geometries.add(object.geometry);
       const materials = Array.isArray(object.material) ? object.material : [object.material];
       for (const material of materials) {
-        if (!material) continue;
-        for (const value of Object.values(material)) {
-          if (value instanceof Texture) value.dispose();
+        if (!material || materialsSeen.has(material)) continue;
+        materialsSeen.add(material);
+        for (const value of Object.values(material)) collectTexture(value);
+        if (material.uniforms) {
+          for (const uniform of Object.values(material.uniforms)) collectTexture(uniform && uniform.value);
         }
-        material.dispose();
       }
     });
+    for (const geometry of geometries) geometry.dispose();
+    for (const material of materialsSeen) material.dispose();
+    for (const texture of textures) texture.dispose();
     this.renderer.dispose();
   }
 
