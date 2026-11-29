@@ -402,6 +402,39 @@ class HeroScene {
         }, undefined, reject);
       }));
 
+    const disposeDetached = (value) => {
+      if (!value) return;
+      if (value.isTexture) {
+        try { value.dispose(); } catch (error) { console.warn("[hero] detached texture disposal failed:", error); }
+        return;
+      }
+      const root = value.scene && typeof value.scene.traverse === "function" ? value.scene : value;
+      if (!root || typeof root.traverse !== "function") return;
+      const geometries = new Set();
+      const materials = new Set();
+      const textures = new Set();
+      root.traverse((object) => {
+        if (object.geometry) geometries.add(object.geometry);
+        const list = Array.isArray(object.material) ? object.material : [object.material];
+        for (const material of list) {
+          if (!material) continue;
+          materials.add(material);
+          for (const item of Object.values(material)) {
+            if (item && item.isTexture) textures.add(item);
+          }
+        }
+      });
+      for (const geometry of geometries) {
+        try { geometry.dispose(); } catch (error) { console.warn("[hero] detached geometry disposal failed:", error); }
+      }
+      for (const texture of textures) {
+        try { texture.dispose(); } catch (error) { console.warn("[hero] detached texture disposal failed:", error); }
+      }
+      for (const material of materials) {
+        try { material.dispose(); } catch (error) { console.warn("[hero] detached material disposal failed:", error); }
+      }
+    };
+
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath(DRACO_PATH);
     const gltfLoader = new GLTFLoader();
@@ -411,18 +444,32 @@ class HeroScene {
     const rgbe = new RGBELoader();
     rgbe.setCrossOrigin("anonymous");
 
-    const [env, headMaps, helmetGltf, noise] = await Promise.all([
+    /* Settle every request so one failed asset cannot strand other successful loads. */
+    const results = await Promise.allSettled([
       named(`${SCENE_ASSETS}/studio-light.hdr`, rgbe.loadAsync(`${SCENE_ASSETS}/studio-light.hdr`)),
-      Promise.all([
-        loadTexture("person-diffuse.webp", true),
-        loadTexture("person-depth.webp"),
-        loadTexture("person-alpha.webp"),
-        loadTexture("person-normal.webp"),
-      ]),
+      loadTexture("person-diffuse.webp", true),
+      loadTexture("person-depth.webp"),
+      loadTexture("person-alpha.webp"),
+      loadTexture("person-normal.webp"),
       named(`${SCENE_ASSETS}/helmet3.glb`, gltfLoader.loadAsync(`${SCENE_ASSETS}/helmet3.glb`)),
       loadTexture("noise.webp"),
     ]);
-    if (this.disposed) return;
+    dracoLoader.dispose();
+
+    const failed = results.find((result) => result.status === "rejected");
+    if (failed) {
+      for (const result of results) {
+        if (result.status === "fulfilled") disposeDetached(result.value);
+      }
+      throw failed.reason;
+    }
+
+    const [env, diffuse, depth, alpha, normal, helmetGltf, noise] = results.map((result) => result.value);
+    const headMaps = [diffuse, depth, alpha, normal];
+    if (this.disposed) {
+      for (const value of [env, ...headMaps, helmetGltf, noise]) disposeDetached(value);
+      return;
+    }
 
     const pmrem = new PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromEquirectangular(env).texture;
