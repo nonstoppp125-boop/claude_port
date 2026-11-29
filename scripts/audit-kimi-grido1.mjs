@@ -95,6 +95,14 @@ for (const file of requiredParts) {
 }
 console.log("PASS: all " + requiredParts.length + " source parts exist");
 
+assert.ok(part07.includes("Promise.allSettled(["), "Hero asset requests must settle together so partial successes can be released");
+assert.ok(part07.includes("dracoLoader.dispose();"), "DRACO decoder resources must be released after asset requests settle");
+assert.ok(part07.includes("if (failed)") && part07.includes("disposeDetached(result.value)"), "Successful assets must be disposed when a parallel request fails");
+assert.ok(part07.includes("if (this.disposed)") && part07.includes("...headMaps, helmetGltf, noise"), "Late asset success after timeout must release detached resources");
+assert.ok(html.includes("Promise.allSettled(["), "Assembled page must include settled hero asset loading");
+console.log("PASS: hero asset failure and late-resolution cleanup guards");
+
+
 assert.ok(part03.includes("<!-- SCRIPTS: Part 4 onward go here -->"), "Part 03 script marker must be closed");
 assert.ok(html.includes("<!-- SCRIPTS: Part 4 onward go here -->"), "assembled script marker must be closed");
 assert.equal(count(part03, "<!--"), count(part03, "-->"), "Part 03 HTML comments must be balanced");
