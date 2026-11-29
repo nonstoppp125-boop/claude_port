@@ -138,6 +138,9 @@ assert.ok(!html.includes('href="https://instagram.com"') && !html.includes('href
 const blankLinks = [...html.matchAll(/<a\b(?=[^>]*target="_blank")[^>]*>/g)].map((match) => match[0]);
 assert.ok(blankLinks.every((link) => /rel="[^"]*noopener/.test(link)), "External new-tab link missing noopener");
 console.log("PASS: accessibility landmarks, hero timeout fallback, disclaimer and official links");
+assert.ok(!/\\beval\\s*\\(/.test(html) && !/new\\s+Function\\s*\\(/.test(html) && !/document\\.write\\s*\\(/.test(html), "Unsafe dynamic code execution pattern found");
+assert.ok(!/href=["']javascript:/i.test(html) && !/\\son(?:click|load|error|mouseover|keydown)=/i.test(html), "Unsafe URL or inline event handler found");
+console.log("PASS: no eval/Function/document.write, javascript URLs or inline event handlers");
 assert.ok(part01.includes('<meta property="og:title" content="Kimi Antonelli — GRIDO1 Racing Systems">'), "Open Graph title missing from source head");
 assert.ok(html.includes('<meta property="og:title" content="Kimi Antonelli — GRIDO1 Racing Systems">'), "Open Graph title missing from assembled page");
 assert.ok(part01.includes('<meta name="twitter:card" content="summary">') && html.includes('<meta name="twitter:card" content="summary">'), "Twitter summary metadata missing");
