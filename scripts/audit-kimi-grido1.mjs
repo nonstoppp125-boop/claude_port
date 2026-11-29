@@ -138,6 +138,11 @@ assert.ok(!html.includes('href="https://instagram.com"') && !html.includes('href
 const blankLinks = [...html.matchAll(/<a\b(?=[^>]*target="_blank")[^>]*>/g)].map((match) => match[0]);
 assert.ok(blankLinks.every((link) => /rel="[^"]*noopener/.test(link)), "External new-tab link missing noopener");
 console.log("PASS: accessibility landmarks, hero timeout fallback, disclaimer and official links");
+assert.ok(part03.includes('href="https://www.formula1.com/en/drivers/kimi-antonelli"'), "Official Formula 1 driver profile link missing");
+assert.ok(part03.includes('href="https://www.instagram.com/kimi.antonelli/"') && part03.includes('aria-label="Kimi Antonelli on Instagram"'), "Kimi Instagram link or label missing");
+assert.ok(part03.includes('href="https://x.com/MercedesAMGF1"') && part03.includes('aria-label="Mercedes-AMG F1 on X"'), "Mercedes X link or explicit team label missing");
+assert.ok(part03.includes('href="https://www.youtube.com/@mercedesamgf1"') && part03.includes('aria-label="Mercedes-AMG F1 on YouTube"'), "Mercedes YouTube link or explicit team label missing");
+console.log("PASS: official driver profile and clearly labelled social destinations");
 assert.ok(!/\beval\s*\(/.test(html) && !/new\s+Function\s*\(/.test(html) && !/document\.write\s*\(/.test(html), "Unsafe dynamic code execution pattern found");
 assert.ok(!/href=["']javascript:/i.test(html) && !/\son(?:click|load|error|mouseover|keydown)=/i.test(html), "Unsafe URL or inline event handler found");
 console.log("PASS: no eval/Function/document.write, javascript URLs or inline event handlers");
