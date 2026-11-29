@@ -1,6 +1,7 @@
 name: Kimi GRIDO1 static audit
 
 on:
+  workflow_dispatch:
   push:
     branches: [portfolio-build]
     paths:
