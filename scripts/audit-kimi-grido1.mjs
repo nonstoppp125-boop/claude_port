@@ -11,6 +11,7 @@ const part02 = read("reference/kimi-grido1/part-02-layout-css.html");
 const part03 = read("reference/kimi-grido1/part-03-html-markup.html");
 const part04 = read("reference/kimi-grido1/part-04-js-engine.html");
 const part05 = read("reference/kimi-grido1/part-05-hero-ui.html");
+const part07 = read("reference/kimi-grido1/part-07-hero-scene-b.html");
 const part08d = read("reference/kimi-grido1/part-08d-season-map-lap-halftone-dissolve.html");
 const part08a = read("reference/kimi-grido1/part-08a-season-css-map-vectors.html");
 const part10 = read("reference/kimi-grido1/part-10-hero-wrapper-boot.html");
