@@ -16,7 +16,7 @@
 :root {
   color-scheme: dark;
 
-  /* ---------- Navy surface scale ---------- */
+  /* ---------- Charcoal surface scale ---------- */
   --navy-950: #08090B;
   --navy-900: #0A0B0E;
   --navy-850: #111216;
@@ -38,7 +38,7 @@
   --info: #c77a5b;
   --danger: #d96b62;
 
-  /* ---------- Accent (default: cyan). Overridden below by data-accent ----------
+  /* ---------- Accent (default: ember). Overridden below by data-accent ----------
      RGB channels are stored as space-separated numbers so any alpha can be
      applied with: rgb(var(--accent-rgb) / 0.3)                                  */
   --accent-rgb: 232 96 57;
@@ -131,9 +131,9 @@
   --radius-pill: 999px;
 
   /* ---------- Shadows and depth ---------- */
-  --shadow-sm: 0 2px 8px rgb(1 6 18 / 0.35);
-  --shadow-md: 0 10px 30px rgb(1 6 18 / 0.45);
-  --shadow-lg: 0 24px 60px rgb(1 6 18 / 0.55);
+  --shadow-sm: 0 2px 8px rgb(2 2 3 / 0.35);
+  --shadow-md: 0 10px 30px rgb(2 2 3 / 0.45);
+  --shadow-lg: 0 24px 60px rgb(2 2 3 / 0.55);
   --shadow-glow: 0 0 0 1px var(--accent-line), 0 0 28px var(--accent-soft);
   --shadow-inset: inset 0 1px 0 var(--glass-highlight);
   --focus-ring: 0 0 0 3px var(--navy-900), 0 0 0 5px var(--accent);
