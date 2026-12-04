@@ -369,3 +369,33 @@ main:focus {
     border: 1px solid ButtonText;
   }
 }
+
+/* ---------- Accessible interaction finish ---------- */
+:where(a, button, input, textarea, select, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 5px rgb(var(--accent-rgb) / 0.14);
+}
+:where(button, .btn, .icon-btn, .nav__link, .site-footer__top) {
+  -webkit-tap-highlight-color: rgb(var(--accent-rgb) / 0.16);
+}
+:where(button, .btn, .icon-btn, .nav__link, .site-footer__top):disabled {
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(a, button, input, textarea, select):focus-visible {
+    transition: outline-offset 140ms ease, box-shadow 140ms ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button, input, textarea, select, [role="button"], [tabindex]):focus-visible {
+    transition: none;
+  }
+}
+
+/* Placeholder markers stay within the ember palette. */
+.ph {
+  color: var(--warn);
+  background: rgb(var(--accent-rgb) / 0.09);
+  border-color: rgb(var(--accent-rgb) / 0.42);
+}
