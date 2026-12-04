@@ -17,13 +17,13 @@
   color-scheme: dark;
 
   /* ---------- Charcoal surface scale ---------- */
-  --navy-950: #08090B;
-  --navy-900: #0A0B0E;
-  --navy-850: #111216;
-  --navy-800: #17171B;
-  --navy-700: #211B1B;
-  --navy-600: #30201D;
-  --navy-500: #593025;
+  --charcoal-950: #08090B;
+  --charcoal-900: #0A0B0E;
+  --charcoal-850: #111216;
+  --charcoal-800: #17171B;
+  --charcoal-700: #211B1B;
+  --charcoal-600: #30201D;
+  --charcoal-500: #593025;
 
   /* ---------- Text ---------- */
   --text-strong: #F5F0EC;
@@ -136,7 +136,7 @@
   --shadow-lg: 0 24px 60px rgb(2 2 3 / 0.55);
   --shadow-glow: 0 0 0 1px var(--accent-line), 0 0 28px var(--accent-soft);
   --shadow-inset: inset 0 1px 0 var(--glass-highlight);
-  --focus-ring: 0 0 0 3px var(--navy-900), 0 0 0 5px var(--accent);
+  --focus-ring: 0 0 0 3px var(--charcoal-900), 0 0 0 5px var(--accent);
 
   /* ---------- 3D ---------- */
   --perspective: 1100px;
