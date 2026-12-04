@@ -47,8 +47,8 @@ body {
   font-weight: var(--fw-regular);
   color: var(--text);
   background:
-    radial-gradient(120% 80% at 50% -10%, var(--navy-700) 0%, transparent 60%),
-    linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%);
+    radial-gradient(100% 75% at 82% -8%, rgb(var(--accent-rgb) / 0.13) 0%, transparent 58%),
+    linear-gradient(180deg, #0A0B0E 0%, #08090B 58%, #070708 100%);
   background-attachment: fixed;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
