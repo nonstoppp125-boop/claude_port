@@ -139,8 +139,8 @@
   display: grid;
   place-items: center;
   background:
-    radial-gradient(70% 60% at 50% 40%, var(--navy-700) 0%, transparent 70%),
-    var(--navy-950);
+    radial-gradient(70% 60% at 50% 40%, var(--charcoal-700) 0%, transparent 70%),
+    var(--charcoal-950);
   transition:
     opacity var(--dur-cinematic) var(--ease-in-out),
     visibility 0s linear var(--dur-cinematic);
@@ -468,7 +468,7 @@ html.is-loading .character {
 }
 
 .ch-pupil {
-  fill: var(--navy-950);
+  fill: var(--charcoal-950);
   transform: translate(calc(var(--look-x) * 1px), calc(var(--look-y) * 1px));
   transition: transform var(--dur-fast) var(--ease-out);
 }
