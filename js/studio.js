@@ -6,7 +6,7 @@
  *
  * Preferences (stored as one JSON object under the key "prefs", which
  * utils.js prefixes to "claude_port:prefs"):
- *   accent      cyan | azure | mint | violet | amber        default cyan
+ *   accent      cyan | azure | mint | violet | amber        default amber
  *   glass       0..100 (step 5)                             default 60
  *   fontScale   90..125 (step 5, percent)                   default 100
  *   motion      auto | full | reduced                       default auto
@@ -54,7 +54,7 @@ import {
 const STORAGE_KEY = 'prefs';
 
 export const DEFAULT_PREFS = Object.freeze({
-  accent: 'cyan',
+  accent: 'amber',
   glass: 60,
   fontScale: 100,
   motion: 'auto',

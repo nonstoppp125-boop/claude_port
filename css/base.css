@@ -25,7 +25,7 @@ html {
   text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: var(--scroll-offset);
-  background: var(--navy-900);
+  background: var(--charcoal-900);
 }
 
 :root[data-motion="reduced"] {
@@ -47,8 +47,8 @@ body {
   font-weight: var(--fw-regular);
   color: var(--text);
   background:
-    radial-gradient(120% 80% at 50% -10%, var(--navy-700) 0%, transparent 60%),
-    linear-gradient(180deg, var(--navy-900) 0%, var(--navy-950) 100%);
+    radial-gradient(100% 75% at 82% -8%, rgb(var(--accent-rgb) / 0.13) 0%, transparent 58%),
+    linear-gradient(180deg, #0A0B0E 0%, #08090B 58%, #070708 100%);
   background-attachment: fixed;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -270,8 +270,8 @@ main:focus {
   padding: 0.05em 0.35em;
   border-radius: var(--radius-xs);
   color: var(--warn);
-  background: rgb(251 191 36 / 0.1);
-  border: 1px dashed rgb(251 191 36 / 0.45);
+  background: rgb(var(--accent-rgb) / 0.09);
+  border: 1px dashed rgb(var(--accent-rgb) / 0.42);
   font-style: normal;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -368,4 +368,34 @@ main:focus {
   .icon-btn {
     border: 1px solid ButtonText;
   }
+}
+
+/* ---------- Accessible interaction finish ---------- */
+:where(a, button, input, textarea, select, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 5px rgb(var(--accent-rgb) / 0.14);
+}
+:where(button, .btn, .icon-btn, .nav__link, .site-footer__top) {
+  -webkit-tap-highlight-color: rgb(var(--accent-rgb) / 0.16);
+}
+:where(button, .btn, .icon-btn, .nav__link, .site-footer__top):disabled {
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(a, button, input, textarea, select):focus-visible {
+    transition: outline-offset 140ms ease, box-shadow 140ms ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(a, button, input, textarea, select, [role="button"], [tabindex]):focus-visible {
+    transition: none;
+  }
+}
+
+/* Placeholder markers stay within the ember palette. */
+.ph {
+  color: var(--warn);
+  background: rgb(var(--accent-rgb) / 0.09);
+  border-color: rgb(var(--accent-rgb) / 0.42);
 }

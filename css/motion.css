@@ -139,8 +139,8 @@
   display: grid;
   place-items: center;
   background:
-    radial-gradient(70% 60% at 50% 40%, var(--navy-700) 0%, transparent 70%),
-    var(--navy-950);
+    radial-gradient(70% 60% at 50% 40%, var(--charcoal-700) 0%, transparent 70%),
+    var(--charcoal-950);
   transition:
     opacity var(--dur-cinematic) var(--ease-in-out),
     visibility 0s linear var(--dur-cinematic);
@@ -212,7 +212,7 @@
   height: 4px;
   overflow: hidden;
   border-radius: var(--radius-pill);
-  background: rgb(160 196 255 / 0.14);
+  background: rgb(var(--accent-rgb) / 0.13);
 }
 
 .preloader__bar {
@@ -261,7 +261,7 @@
   color: var(--text-strong);
   background:
     radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.16) 0%, transparent 55%),
-    rgb(8 18 38 / 0.8);
+    rgb(12 12 14 / 0.88);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border: 1px solid var(--glass-border);
@@ -301,7 +301,7 @@
 }
 
 .orb__track {
-  stroke: rgb(160 196 255 / 0.16);
+  stroke: rgb(var(--accent-rgb) / 0.16);
 }
 
 .orb__ring {
@@ -418,7 +418,7 @@ html.is-loading .character {
 /* ---- SVG parts ---- */
 
 .ch-shadow {
-  fill: rgb(1 6 18 / 0.35);
+  fill: rgb(2 2 3 / 0.42);
   transform-box: fill-box;
   transform-origin: center;
   animation: character-shadow 5s ease-in-out infinite;
@@ -450,7 +450,7 @@ html.is-loading .character {
 }
 
 .ch-visor {
-  fill: rgb(5 12 28 / 0.78);
+  fill: rgb(10 10 12 / 0.88);
   stroke: rgb(255 255 255 / 0.22);
   stroke-width: 1.5;
 }
@@ -468,7 +468,7 @@ html.is-loading .character {
 }
 
 .ch-pupil {
-  fill: var(--navy-950);
+  fill: var(--charcoal-950);
   transform: translate(calc(var(--look-x) * 1px), calc(var(--look-y) * 1px));
   transition: transform var(--dur-fast) var(--ease-out);
 }
