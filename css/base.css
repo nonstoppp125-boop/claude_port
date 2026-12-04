@@ -25,7 +25,7 @@ html {
   text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: var(--scroll-offset);
-  background: var(--navy-900);
+  background: var(--charcoal-900);
 }
 
 :root[data-motion="reduced"] {
