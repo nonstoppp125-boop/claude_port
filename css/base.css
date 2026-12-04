@@ -270,8 +270,8 @@ main:focus {
   padding: 0.05em 0.35em;
   border-radius: var(--radius-xs);
   color: var(--warn);
-  background: rgb(251 191 36 / 0.1);
-  border: 1px dashed rgb(251 191 36 / 0.45);
+  background: rgb(var(--accent-rgb) / 0.09);
+  border: 1px dashed rgb(var(--accent-rgb) / 0.42);
   font-style: normal;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
