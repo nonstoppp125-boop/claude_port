@@ -244,7 +244,7 @@
   margin-top: -0.5rem;
   border-radius: 50%;
   background: var(--accent);
-  border: 3px solid var(--navy-900);
+  border: 3px solid var(--charcoal-900);
   box-shadow: 0 0 0 1px var(--accent), 0 0 14px var(--accent-glow);
   transition: transform var(--dur-fast) var(--ease-spring);
 }
@@ -254,7 +254,7 @@
   height: 1.1rem;
   border-radius: 50%;
   background: var(--accent);
-  border: 3px solid var(--navy-900);
+  border: 3px solid var(--charcoal-900);
   box-shadow: 0 0 0 1px var(--accent), 0 0 14px var(--accent-glow);
 }
 
