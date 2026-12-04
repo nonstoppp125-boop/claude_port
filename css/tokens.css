@@ -282,3 +282,9 @@
     --focus-ring: 0 0 0 3px Highlight;
   }
 }
+ 
+/* Ember theme semantic accents */
+:root {
+  --warn: #e8784f;
+  --danger: #d96b62;
+}
