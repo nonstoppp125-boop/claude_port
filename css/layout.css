@@ -608,9 +608,6 @@ main,
   .hero__actions { width: 100%; }
   .hero__actions .btn { flex: 1 1 auto; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hero::before { scroll-behavior: auto; }
-}
 
 
 /* ---------- Footer + navigation interaction polish ---------- */
