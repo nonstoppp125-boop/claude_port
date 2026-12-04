@@ -17,19 +17,19 @@
   color-scheme: dark;
 
   /* ---------- Navy surface scale ---------- */
-  --navy-950: #030813;
-  --navy-900: #050b1a;
-  --navy-850: #081226;
-  --navy-800: #0b1a33;
-  --navy-700: #112445;
-  --navy-600: #1a3260;
-  --navy-500: #27457f;
+  --navy-950: #08090B;
+  --navy-900: #0A0B0E;
+  --navy-850: #111216;
+  --navy-800: #17171B;
+  --navy-700: #211B1B;
+  --navy-600: #30201D;
+  --navy-500: #593025;
 
   /* ---------- Text ---------- */
-  --text-strong: #f2f8ff;
-  --text: #cfdcf0;
-  --text-muted: #93a6c6;
-  --text-faint: #6b7fa3;
+  --text-strong: #F5F0EC;
+  --text: #D4CBC5;
+  --text-muted: #A99B94;
+  --text-faint: #776B66;
   --text-on-accent: #04101f;
 
   /* ---------- Semantic status colours ---------- */
@@ -41,8 +41,8 @@
   /* ---------- Accent (default: cyan). Overridden below by data-accent ----------
      RGB channels are stored as space-separated numbers so any alpha can be
      applied with: rgb(var(--accent-rgb) / 0.3)                                  */
-  --accent-rgb: 34 211 238;
-  --accent-2-rgb: 59 130 246;
+  --accent-rgb: 232 96 57;
+  --accent-2-rgb: 176 65 43;
   --accent: rgb(var(--accent-rgb));
   --accent-2: rgb(var(--accent-2-rgb));
   --accent-soft: rgb(var(--accent-rgb) / 0.14);
@@ -176,8 +176,8 @@
    ========================================================================== */
 
 :root[data-accent="cyan"] {
-  --accent-rgb: 34 211 238;
-  --accent-2-rgb: 59 130 246;
+  --accent-rgb: 232 96 57;
+  --accent-2-rgb: 176 65 43;
 }
 
 :root[data-accent="azure"] {
@@ -187,7 +187,7 @@
 
 :root[data-accent="mint"] {
   --accent-rgb: 52 211 153;
-  --accent-2-rgb: 34 211 238;
+  --accent-2-rgb: 232 96 57;
 }
 
 :root[data-accent="violet"] {
@@ -196,8 +196,8 @@
 }
 
 :root[data-accent="amber"] {
-  --accent-rgb: 251 191 36;
-  --accent-2-rgb: 251 146 60;
+  --accent-rgb: 232 96 57;
+  --accent-2-rgb: 176 65 43;
 }
 
 /* ==========================================================================
