@@ -5,7 +5,7 @@
    live here; only custom properties and the theme/preference switches.
 
    Preference contract (set on <html> by js/studio.js):
-     data-accent    = cyan | azure | mint | violet | amber
+     data-accent    = amber (default) | cyan | azure | mint | violet
      data-motion    = auto | full | reduced
      data-density   = comfortable | compact
    Inline custom properties written by js/studio.js (unitless numbers):
