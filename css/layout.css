@@ -444,7 +444,7 @@ main,
 .site-footer {
   padding-block: var(--space-6) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--glass-border);
-  background: rgb(3 8 19 / 0.6);
+  background: rgb(8 8 10 / 0.72);
   font-size: var(--fs-sm);
   color: var(--text-muted);
 }
