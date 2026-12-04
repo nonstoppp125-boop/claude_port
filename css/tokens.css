@@ -176,8 +176,8 @@
    ========================================================================== */
 
 :root[data-accent="cyan"] {
-  --accent-rgb: 232 96 57;
-  --accent-2-rgb: 176 65 43;
+  --accent-rgb: 34 211 238;
+  --accent-2-rgb: 6 182 212;
 }
 
 :root[data-accent="azure"] {
@@ -187,7 +187,7 @@
 
 :root[data-accent="mint"] {
   --accent-rgb: 52 211 153;
-  --accent-2-rgb: 232 96 57;
+  --accent-2-rgb: 16 185 129;
 }
 
 :root[data-accent="violet"] {
