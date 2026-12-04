@@ -1088,3 +1088,91 @@
     transform: none;
   }
 }
+
+/* ---------- Responsive resilience ---------- */
+.about__text,
+.fact,
+.timeline__card,
+.skill-card,
+.research-card,
+.project-card,
+.dashboard,
+.workflow__step,
+.roadmap__card,
+.contact-link,
+.contact__form {
+  min-width: 0;
+}
+
+.fact__value,
+.meta-list__row dd,
+.timeline__title,
+.timeline__org,
+.timeline__desc,
+.skill-card__title,
+.skill__name,
+.research-card__title,
+.research-card__text,
+.project-card__title,
+.project-card__desc,
+.stat__label,
+.gauge__label,
+.gauge__note,
+.workflow__title,
+.workflow__text,
+.roadmap__title,
+.roadmap__text,
+.contact-link__value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 40rem) {
+  .timeline,
+  .roadmap {
+    padding-left: 1.35rem;
+  }
+
+  .timeline__marker,
+  .roadmap__marker {
+    left: -1.35rem;
+  }
+
+  .hero__actions .btn {
+    min-width: 0;
+    justify-content: center;
+  }
+
+  .contact__grid,
+  .about__grid,
+  .dashboard__grid {
+    min-width: 0;
+  }
+
+  .project-card__links {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 22rem) {
+  .workflow__step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workflow__num {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .contact-link {
+    gap: var(--space-3);
+    padding-inline: var(--space-4);
+  }
+}
